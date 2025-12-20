@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { User } from '../types';
 import { getUsers, checkUserStatus, setupUserPassword, getSettings } from '../services/storageService';
 import { User as UserIcon, Shield, Home, Key, ArrowRight, CheckCircle, UserPlus, Phone, Loader2 } from 'lucide-react';
+import AppInstallationPrompt from './AppInstallationPrompt';
 
 interface LoginProps {
   onLogin: (user: User) => void;
@@ -73,6 +74,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-100 p-4 pt-safe pb-safe">
+      <AppInstallationPrompt />
       <div className="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-md overflow-hidden animate-fade-in border border-white">
         <div className="bg-blue-700 p-8 text-center text-white relative">
           <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
