@@ -1,7 +1,6 @@
 modules = ["nodejs-20", "web"]
 [nix]
 channel = "stable-25_05"
-packages = ["unzip"]
 
 [agent]
 expertMode = true
@@ -21,11 +20,15 @@ args = "Village Pay Dev Server"
 [[workflows.workflow]]
 name = "Village Pay Dev Server"
 author = "agent"
+mode = "parallel"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "npm run dev"
 waitForPort = 5000
+
+[[workflows.workflow.tasks]]
+task = "packager.installForAll"
 
 [workflows.workflow.metadata]
 outputType = "webview"
@@ -33,6 +36,10 @@ outputType = "webview"
 [[ports]]
 localPort = 5000
 externalPort = 80
+
+[[ports]]
+localPort = 5001
+externalPort = 3000
 
 [deployment]
 build = ["sh", "-c", "npm run build"]
