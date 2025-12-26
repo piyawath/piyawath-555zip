@@ -36,5 +36,5 @@ externalPort = 80
 
 [deployment]
 build = ["sh", "-c", "npm run build"]
-deploymentTarget = "static"
-publicDir = "dist"
+deploymentTarget = "cloudrun"
+run = ["sh", "-c", "npm run preview -- --host 0.0.0.0 --port 5000"]
