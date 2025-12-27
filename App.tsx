@@ -37,7 +37,8 @@ const App: React.FC = () => {
   return (
     <>
       {currentUser.role === 'admin' ? (
-        <AdminDashboard user={currentUser} onLogout={handleLogout} />
+        // pass onUpdateUser so AdminDashboard can update App state when password/settings change
+        <AdminDashboard user={currentUser} onLogout={handleLogout} onUpdateUser={setCurrentUser} />
       ) : (
         <UserDashboard user={currentUser} onLogout={handleLogout} />
       )}

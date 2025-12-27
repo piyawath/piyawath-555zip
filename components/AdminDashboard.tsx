@@ -6,9 +6,10 @@ import { LogOut, CheckCircle, XCircle, FileText, Search, AlertTriangle, Lock, Qr
 interface AdminDashboardProps {
   user: User;
   onLogout: () => void;
+  onUpdateUser?: (user: User) => void; // optional callback to inform parent of user updates
 }
 
-const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, onLogout }) => {
+const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, onLogout, onUpdateUser }) => {
   const [payments, setPayments] = useState<Payment[]>([]);
   const [filterStatus, setFilterStatus] = useState<'ALL' | 'PENDING' | 'APPROVED'>('ALL');
   
@@ -120,7 +121,10 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, onLogout }) => {
 
       const success = updateUserPassword(user.username, passwordForm.new);
       if (success) {
-          user.password = passwordForm.new; // Update local reference
+          // Instead of mutating prop directly, inform parent to update current user state
+          if (onUpdateUser) {
+            onUpdateUser({ ...user, password: passwordForm.new, isSetup: true });
+          }
           setPasswordMsg({ text: 'เปลี่ยนรหัสผ่านเรียบร้อยแล้ว', type: 'success' });
           setTimeout(() => {
               setIsPasswordModalOpen(false);
@@ -369,7 +373,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, onLogout }) => {
        {/* QR Code & Settings Upload Modal */}
        {isQrModalOpen && (
            <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4 bg-black/50 backdrop-blur-sm transition-opacity">
-               <div className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full sm:max-w-md p-6 transform transition-all scale-100 animate-slide-up sm:animate-fade-in max-h-[90vh] overflow-y-auto pb-safe">
+               <div className="bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl w-full sm:max-w-md p-6 transform transition-all scale-100 animate-slide-up sm:animate-fade-in max-h-[90vh] overflow-hidden">
                    <div className="flex items-center justify-between mb-6 border-b border-slate-100 pb-4">
                        <div className="flex items-center gap-3">
                            <div className="bg-blue-100 p-2 rounded-lg text-blue-600">
@@ -530,7 +534,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, onLogout }) => {
                                maxLength={4}
                                value={passwordForm.current}
                                onChange={e => handlePasswordInput('current', e.target.value)}
-                               className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-center tracking-widest text-slate-900 font-medium"
+                               className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-center tracking-widest text-slate-900"
                                placeholder="ตัวเลข 4 หลัก"
                                required
                            />
@@ -544,7 +548,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, onLogout }) => {
                                maxLength={4}
                                value={passwordForm.new}
                                onChange={e => handlePasswordInput('new', e.target.value)}
-                               className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-center tracking-widest text-slate-900 font-medium"
+                               className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-center tracking-widest text-slate-900"
                                placeholder="ตัวเลข 4 หลัก"
                                required
                            />
@@ -558,7 +562,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ user, onLogout }) => {
                                maxLength={4}
                                value={passwordForm.confirm}
                                onChange={e => handlePasswordInput('confirm', e.target.value)}
-                               className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-center tracking-widest text-slate-900 font-medium"
+                               className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none text-center tracking-widest text-slate-900"
                                placeholder="ตัวเลข 4 หลัก"
                                required
                            />
